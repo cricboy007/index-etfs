@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T01:44:59Z",
+  "generated_at": "2026-11-28T21:23:08Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -40,10 +40,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 605,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "SITE"
+        ],
+        "removed_tickers": [
+          "PCRX"
+        ]
       }
     },
     "qqq": {
@@ -69,11 +73,22 @@
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 1960,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "previous_count": 1963,
+        "added_count": 3,
+        "removed_count": 6,
+        "added_tickers": [
+          "BIP",
+          "ENVXW",
+          "OBMT"
+        ],
+        "removed_tickers": [
+          "ACCH",
+          "BIPC",
+          "EBMT",
+          "ITGR",
+          "LXFR",
+          "UTZ"
+        ]
       }
     },
     "smh": {
@@ -466,10 +481,12 @@
       "scope_note": "USD-denominated holdings; not exhaustive equity classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 34,
-        "added_count": 0,
+        "previous_count": 33,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "XTSLA"
+        ],
         "removed_tickers": []
       }
     },
@@ -515,10 +532,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 53,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "IXTZ6"
+        ],
+        "removed_tickers": [
+          "ITGR"
+        ]
       }
     },
     "ihe": {
@@ -602,7 +623,7 @@
       }
     },
     "aiq": {
-      "count": 66,
+      "count": 67,
       "expected_count": 66,
       "minimum_count": 60,
       "source": "aiq",
@@ -611,9 +632,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 66,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "ANT"
+        ],
         "removed_tickers": []
       }
     },
@@ -700,17 +723,19 @@
     "lit": {
       "count": 6,
       "expected_count": 7,
-      "minimum_count": 3,
+      "minimum_count": 6,
       "source": "lit",
       "source_url": "https://www.globalxetfs.com/funds/lit/",
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 6,
+        "previous_count": 7,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "CRML"
+        ]
       }
     },
     "pave": {
@@ -883,10 +908,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 112,
-        "added_count": 0,
-        "removed_count": 0,
-        "added_tickers": [],
-        "removed_tickers": []
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "HIZ6"
+        ],
+        "removed_tickers": [
+          "HIX6"
+        ]
       }
     },
     "volt": {
@@ -898,10 +927,12 @@
       "scope_note": "Unqualified ticker subset; foreign-market-qualified and blank holdings excluded; not verified exchange classification.",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 24,
-        "added_count": 0,
+        "previous_count": 23,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "SO"
+        ],
         "removed_tickers": []
       }
     },
@@ -931,6 +962,25 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 44,
+        "added_count": 1,
+        "removed_count": 1,
+        "added_tickers": [
+          "ANT"
+        ],
+        "removed_tickers": [
+          "GPGI"
+        ]
+      }
+    },
+    "ffty": {
+      "count": 50,
+      "expected_count": 50,
+      "minimum_count": 45,
+      "source": "ffty",
+      "source_url": "https://www.capforceetf.com/ffty/details",
+      "membership_changes": {
+        "baseline_available": true,
+        "previous_count": 50,
         "added_count": 0,
         "removed_count": 0,
         "added_tickers": [],

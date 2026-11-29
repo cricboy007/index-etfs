@@ -12,15 +12,11 @@ from index_etfs import catalog, holdings, outputs
 from index_etfs.catalog import ETFConfig, validate_count
 from index_etfs.holdings import get_etf_holdings
 from index_etfs.outputs import save_holdings, write_metadata
-from index_etfs.sources import (
-    FIREFOX_HEADERS,
-    filter_and_clean,
-    load_holdings,
-    load_ishares_csv,
-    load_nasdaq_json,
-    load_ssga_excel,
-    read_url,
-)
+from index_etfs.providers._common import FIREFOX_HEADERS, read_url
+from index_etfs.providers.ishares import load_ishares_csv
+from index_etfs.providers.nasdaq import load_nasdaq_json
+from index_etfs.providers.ssga import load_ssga_excel
+from index_etfs.sources import filter_and_clean, load_holdings
 
 
 def test_etf_config_registry_keys_preserve_order() -> None:
@@ -86,6 +82,7 @@ def test_etf_config_registry_keys_preserve_order() -> None:
         "volt",
         "vnq",
         "blok",
+        "ffty",
     ]
 
 
@@ -221,8 +218,8 @@ def test_filter_and_clean_handles_empty_dataframe() -> None:
     assert result.to_dict(as_series=False) == {"Ticker": []}
 
 
-@patch("index_etfs.sources.read_url", return_value=io.BytesIO())
-@patch("index_etfs.sources.pl.read_excel")
+@patch("index_etfs.providers.ssga.read_url", return_value=io.BytesIO())
+@patch("index_etfs.providers.ssga.pl.read_excel")
 def test_load_ssga_excel_handles_polars_shapes(mock_read_excel: MagicMock, _mock_read_url: MagicMock) -> None:
     df = pl.DataFrame({"Ticker": ["AAPL"]})
     mock_read_excel.side_effect = [{"Sheet1": df}, df]
@@ -231,8 +228,8 @@ def test_load_ssga_excel_handles_polars_shapes(mock_read_excel: MagicMock, _mock
     assert load_ssga_excel("https://example.com/file.xlsx").equals(df)
 
 
-@patch("index_etfs.sources.read_url", return_value=io.BytesIO())
-@patch("index_etfs.sources.pl.read_csv")
+@patch("index_etfs.providers.ishares.read_url", return_value=io.BytesIO())
+@patch("index_etfs.providers.ishares.pl.read_csv")
 def test_load_ishares_csv_renames_weight(mock_read_csv: MagicMock, _mock_read_url: MagicMock) -> None:
     mock_read_csv.return_value = pl.DataFrame(
         {"Ticker": ["AAPL"], "Name": ["Apple"], "Weight (%)": [5.0], "Market Currency": ["USD"]}
@@ -255,7 +252,7 @@ def test_load_ishares_csv_renames_weight(mock_read_csv: MagicMock, _mock_read_ur
     ],
 )
 def test_load_nasdaq_json(payload: bytes, match: str | None) -> None:
-    with patch("index_etfs.sources.read_url", return_value=io.BytesIO(payload)):
+    with patch("index_etfs.providers.nasdaq.read_url", return_value=io.BytesIO(payload)):
         if match:
             with pytest.raises(ValueError, match=match):
                 load_nasdaq_json("https://example.com/data.json")
@@ -263,7 +260,7 @@ def test_load_nasdaq_json(payload: bytes, match: str | None) -> None:
             assert load_nasdaq_json("https://example.com/data.json")["Ticker"].to_list() == ["AAPL", "BRK.B"]
 
 
-@patch("index_etfs.sources.urllib.request.urlopen", return_value=io.BytesIO(b"ok"))
+@patch("index_etfs.providers._common.urllib.request.urlopen", return_value=io.BytesIO(b"ok"))
 def test_read_url_uses_headers(mock_urlopen: MagicMock) -> None:
     assert read_url("https://example.com/data.csv").read() == b"ok"
     assert mock_urlopen.call_args.args[0].get_header("User-agent") == FIREFOX_HEADERS["User-Agent"]
@@ -360,11 +357,35 @@ def test_validate_count_rejects_empty_and_tiny_results() -> None:
 
 
 def test_validate_count_uses_explicit_floor_for_volatile_small_subset() -> None:
-    """Natural LIT membership changes pass while a collapsed result fails closed."""
-    validate_count("lit", 6)
-    validate_count("lit", 3)
-    with pytest.raises(ValueError, match="expected at least 3"):
-        validate_count("lit", 2)
+    """LIT accepts its explicit floor of six and fails closed below it."""
+    # Arrange
+    lit_actual_count = 6
+
+    # Act / Assert
+    validate_count("lit", lit_actual_count)
+    with pytest.raises(ValueError, match="expected at least 6"):
+        validate_count("lit", 5)
+    with pytest.raises(ValueError, match="zero rows"):
+        validate_count("lit", 0)
+
+
+def test_write_metadata_reports_lit_floor_without_changing_expectation(
+    tmp_path: Path,
+) -> None:
+    """LIT metadata publishes its six-row floor while SMH keeps the default floor."""
+    # Arrange
+    results = {"lit": 6, "smh": 25}
+
+    # Act
+    write_metadata(results, tmp_path)
+
+    # Assert
+    etfs = json.loads((tmp_path / "metadata" / "latest.json").read_text())["etfs"]
+    assert etfs["lit"]["count"] == 6
+    assert etfs["lit"]["expected_count"] == 7
+    assert etfs["lit"]["minimum_count"] == 6
+    assert etfs["smh"]["expected_count"] == 25
+    assert etfs["smh"]["minimum_count"] == 23
 
 
 @pytest.mark.parametrize(("symbol", "minimum"), [("smh", 23), ("gdx", 29)])

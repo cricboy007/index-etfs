@@ -19,6 +19,7 @@ Provider = Literal[
     "flexshares",
     "tema",
     "amplify",
+    "capforce",
 ]
 
 MIN_EXPECTED_RATIO = 0.9
@@ -289,9 +290,8 @@ ETF_CONFIGS = frozendict({
         provider="globalx",
         expected_count=7,
         scope_note=UNQUALIFIED_TICKER_SCOPE,
-        # This is a small, volatile US-listed subset of a global portfolio.
-        # Membership may legitimately move without the source feed being broken.
-        minimum_count=3,
+        # 🧮 Small volatile US-listed subset; membership can move without a broken feed.
+        minimum_count=6,
     ),
     "pave": ETFConfig(
         url="https://www.globalxetfs.com/funds/pave/",
@@ -380,6 +380,11 @@ ETF_CONFIGS = frozendict({
             + " Listed fund positions are included without lookthrough."
         ),
     ),
+    "ffty": ETFConfig(
+        url="https://www.capforceetf.com/ffty/details",
+        provider="capforce",
+        expected_count=50,
+    ),
 })
 
 MARKET_GROUP_EXCLUSIONS = frozendict(
@@ -426,6 +431,7 @@ def validate_catalog(configs: Mapping[str, ETFConfig] | None = None) -> None:
             "flexshares",
             "tema",
             "amplify",
+            "capforce",
         }:
             raise ValueError(f"Unsupported provider {config.provider!r} for {symbol}")
 
@@ -458,8 +464,9 @@ def validate_catalog(configs: Mapping[str, ETFConfig] | None = None) -> None:
         if not url_is_valid:
             raise ValueError(f"Invalid HTTP(S) URL for {symbol}: {config.url!r}")
 
-def minimum_count(config: ETFConfig) -> int:
-    """Return the configured safety floor for a holdings result."""
+
+def effective_minimum_count(config: ETFConfig) -> int:
+    """Return the safety floor for a config, using the 90% default when unset."""
     if config.minimum_count is not None:
         return config.minimum_count
     return math.ceil(config.expected_count * MIN_EXPECTED_RATIO)
@@ -470,7 +477,7 @@ def validate_count(symbol: str, count: int) -> None:
     if count == 0:
         raise ValueError(f"{symbol.upper()} returned zero rows")
 
-    minimum = minimum_count(ETF_CONFIGS[symbol])
+    minimum = effective_minimum_count(ETF_CONFIGS[symbol])
     if count < minimum:
         raise ValueError(
             f"{symbol.upper()} returned {count} rows; expected at least {minimum}"

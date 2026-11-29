@@ -6,7 +6,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .catalog import ETF_CONFIGS, minimum_count
+from .catalog import ETF_CONFIGS, effective_minimum_count
 
 
 def write_metadata(
@@ -28,7 +28,7 @@ def write_metadata(
             symbol: {
                 "count": count,
                 "expected_count": config.expected_count,
-                "minimum_count": minimum_count(config),
+                "minimum_count": effective_minimum_count(config),
                 "source": symbol,
                 "source_url": config.url,
                 **({"scope_note": config.scope_note} if config.scope_note else {}),
