@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T02:38:32Z",
+  "generated_at": "2026-11-29T16:58:14Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,7 +32,7 @@
       }
     },
     "iwm": {
-      "count": 1960,
+      "count": 1959,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -41,9 +41,11 @@
         "baseline_available": true,
         "previous_count": 1960,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 1,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "SITC"
+        ]
       }
     }
   }
