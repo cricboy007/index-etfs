@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T21:55:20Z",
+  "generated_at": "2026-12-08T20:29:20Z",
   "etfs": {
     "spy": {
-      "count": 503,
+      "count": 504,
       "expected_count": 503,
       "minimum_count": 453,
       "source": "spy",
@@ -10,9 +10,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 503,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "SMDS"
+        ],
         "removed_tickers": []
       }
     },
