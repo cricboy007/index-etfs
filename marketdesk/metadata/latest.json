@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-08T20:29:20Z",
+  "generated_at": "2026-12-09T23:28:33Z",
   "etfs": {
     "spy": {
-      "count": 504,
+      "count": 503,
       "expected_count": 503,
       "minimum_count": 453,
       "source": "spy",
       "source_url": "https://www.ssga.com/us/en/individual/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 503,
-        "added_count": 1,
-        "removed_count": 0,
-        "added_tickers": [
+        "previous_count": 504,
+        "added_count": 0,
+        "removed_count": 1,
+        "added_tickers": [],
+        "removed_tickers": [
           "SMDS"
-        ],
-        "removed_tickers": []
+        ]
       }
     },
     "qqq": {
@@ -34,7 +34,7 @@
       }
     },
     "iwm": {
-      "count": 1953,
+      "count": 1954,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -42,9 +42,11 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 1953,
-        "added_count": 0,
+        "added_count": 1,
         "removed_count": 0,
-        "added_tickers": [],
+        "added_tickers": [
+          "NVGS"
+        ],
         "removed_tickers": []
       }
     }
