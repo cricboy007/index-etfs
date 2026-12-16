@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:13:29Z",
+  "generated_at": "2026-12-16T03:45:14Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,7 +32,7 @@
       }
     },
     "iwm": {
-      "count": 2014,
+      "count": 1999,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -41,9 +41,25 @@
         "baseline_available": true,
         "previous_count": 2014,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 15,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "ABOS",
+          "AIRS",
+          "CABO",
+          "CVGI",
+          "ELTX",
+          "EYPT",
+          "GWRS",
+          "NKTX",
+          "ORGO",
+          "RTYZ6",
+          "SAMG",
+          "SLNH",
+          "UP",
+          "USGO",
+          "VATE"
+        ]
       }
     }
   }
