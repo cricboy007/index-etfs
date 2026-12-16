@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:45:14Z",
+  "generated_at": "2026-12-16T18:57:37Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,33 +32,29 @@
       }
     },
     "iwm": {
-      "count": 1999,
+      "count": 1993,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
       "source_url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239710&userType=individual&component=holdings",
       "membership_changes": {
         "baseline_available": true,
-        "previous_count": 2014,
-        "added_count": 0,
-        "removed_count": 15,
-        "added_tickers": [],
+        "previous_count": 1999,
+        "added_count": 2,
+        "removed_count": 8,
+        "added_tickers": [
+          "NGEN",
+          "SLTE"
+        ],
         "removed_tickers": [
-          "ABOS",
-          "AIRS",
-          "CABO",
-          "CVGI",
-          "ELTX",
-          "EYPT",
-          "GWRS",
-          "NKTX",
-          "ORGO",
-          "RTYZ6",
-          "SAMG",
-          "SLNH",
-          "UP",
-          "USGO",
-          "VATE"
+          "AVXL",
+          "BZAI",
+          "CNTB",
+          "FULC",
+          "OCGN",
+          "RENT",
+          "TYGO",
+          "WATT"
         ]
       }
     }
