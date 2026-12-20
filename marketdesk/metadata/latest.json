@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T14:14:14Z",
+  "generated_at": "2026-12-20T14:35:34Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -32,7 +32,7 @@
       }
     },
     "iwm": {
-      "count": 1979,
+      "count": 1977,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -41,9 +41,12 @@
         "baseline_available": true,
         "previous_count": 1979,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 2,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "CNTX",
+          "NMRA"
+        ]
       }
     }
   }
