@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:56:50Z",
+  "generated_at": "2026-12-22T15:54:49Z",
   "etfs": {
     "spy": {
       "count": 503,
@@ -10,16 +10,10 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 503,
-        "added_count": 2,
-        "removed_count": 2,
-        "added_tickers": [
-          "LNG",
-          "ROIV"
-        ],
-        "removed_tickers": [
-          "ARE",
-          "MOS"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "qqq": {
@@ -31,26 +25,14 @@
       "membership_changes": {
         "baseline_available": true,
         "previous_count": 101,
-        "added_count": 5,
-        "removed_count": 5,
-        "added_tickers": [
-          "ANT",
-          "GM",
-          "HLT",
-          "KMB",
-          "MDLN"
-        ],
-        "removed_tickers": [
-          "ALNY",
-          "CRWV",
-          "DXCM",
-          "MCHP",
-          "ODFL"
-        ]
+        "added_count": 0,
+        "removed_count": 0,
+        "added_tickers": [],
+        "removed_tickers": []
       }
     },
     "iwm": {
-      "count": 1977,
+      "count": 1975,
       "expected_count": 2000,
       "minimum_count": 1800,
       "source": "iwm",
@@ -59,9 +41,12 @@
         "baseline_available": true,
         "previous_count": 1977,
         "added_count": 0,
-        "removed_count": 0,
+        "removed_count": 2,
         "added_tickers": [],
-        "removed_tickers": []
+        "removed_tickers": [
+          "OPAL",
+          "SES"
+        ]
       }
     }
   }
